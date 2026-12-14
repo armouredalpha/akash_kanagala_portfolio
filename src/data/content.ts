@@ -667,12 +667,9 @@ export const moments: MediaItem[] = [
   { type: "image", src: "/projects/lyrical-testing/roscon-india-2026.jpg", caption: "At ROSCon 2026 in my Lyrical t-shirt" },
 ]
 
-/** Home-hero slideshow: photos of you (and your robots) that fade in one by one. Missing files are skipped. */
+/** Home-hero slideshow: three photos of you that fade in one by one. Missing files are skipped. */
 export const heroSlides: { src: string; badge: string; pos: string }[] = [
   { src: "/profile.jpg", badge: "ROBOTICS ENGINEER", pos: "center 18%" },
-  { src: "/moments/iit-lab.jpg", badge: "IN THE LAB", pos: "center 25%" },
   { src: "/projects/lyrical-testing/roscon-india-2026.jpg", badge: "ROSCON 2026", pos: "center 30%" },
   { src: "/moments/iit-kharagpur.jpg", badge: "IIT KHARAGPUR", pos: "center 30%" },
-  { src: "/projects/robot-deployment/photo-1.jpg", badge: "ROBOT DEPLOYMENT", pos: "center" },
-  { src: "/projects/arm-5dof/arm-1.jpg", badge: "5-DOF ARM", pos: "center" },
 ];

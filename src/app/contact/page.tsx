@@ -125,13 +125,6 @@ export default function Contact() {
 
                 <div className="pt-2 font-mono text-[14px] space-y-2">
                   <div className="flex justify-between">
-                    <span style={{ color: "var(--c-muted)" }}>STATUS</span>
-                    <span className="flex items-center gap-2" style={{ color: "var(--c-accent)" }}>
-                      <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--c-accent)", animation: "pulse-dot 1.8s ease-in-out infinite" }} />
-                      ACCEPTING MISSIONS
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
                     <span style={{ color: "var(--c-muted)" }}>BASE</span>
                     <span style={{ color: "var(--c-text)" }}>HYDERABAD, IN · REMOTE GLOBAL</span>
                   </div>

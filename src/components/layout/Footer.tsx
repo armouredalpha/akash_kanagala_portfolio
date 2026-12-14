@@ -7,8 +7,7 @@ export function Footer() {
     <footer className="mt-auto py-10 px-6" style={{ borderTop: "1px solid var(--c-border)" }}>
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <span className="font-mono text-[14px] tracking-[0.2em]" style={{ color: "var(--c-muted)" }}>
-          © 2026 {siteConfig.name.toUpperCase()} —{" "}
-          <span style={{ color: "var(--c-primary)" }}>ALL SYSTEMS NOMINAL</span>
+          © 2026 {siteConfig.name.toUpperCase()}
         </span>
         <div className="flex items-center gap-6">
           {[
@@ -31,9 +30,6 @@ export function Footer() {
               </a>
             );
           })}
-          <span className="hidden md:block font-mono text-[13px]" style={{ color: "rgba(143,125,123,0.5)" }}>
-            PRESS ` FOR TERMINAL
-          </span>
         </div>
       </div>
     </footer>

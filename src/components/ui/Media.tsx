@@ -60,6 +60,7 @@ export function MediaTile({ item, caption }: { item: MediaItem; caption?: string
           <video
             src={item.src}
             controls
+            muted
             playsInline
             preload="metadata"
             className="absolute inset-0 h-full w-full object-contain"

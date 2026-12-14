@@ -32,6 +32,7 @@ Push to the GitHub repo that Vercel is connected to. Vercel builds every push; n
 - Keep each video under about 20 MB; photos around 1600 px wide.
 - Project buttons (GitHub, demo, Hugging Face): add `repo` or `links` to the project in `src/data/content.ts`.
 - Your photo for the hero and Driver profile: `public/profile.jpg`.
+- Driver page gallery: drop any picture or video into `public/moments/` and it appears automatically; the file name is its caption. Videos should have no sound (`ffmpeg -i in.mp4 -an -vcodec libx264 -crf 28 out.mp4`).
 
 ## Resume
 
