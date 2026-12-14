@@ -39,6 +39,9 @@ DRIVER PAGE: JUST DROP FILES IN
   public/moments/   any .jpg .png .webp .mp4 .webm you put here shows up on the Driver page
                     automatically, no code change. The file name becomes the caption:
                     "Unitree G1 walking.mp4"  ->  caption "Unitree G1 walking".
+                    For a longer caption, add a line to public/moments/captions.json:
+                        { "unitree-go2.mp4": "Unitree Go2 quadruped - walking, then standing" }
+                    (a comma after every line except the last; a typo just falls back to file names)
   Videos must have NO SOUND. Compress and remove audio in one go:
       ffmpeg -i in.mp4 -an -vcodec libx264 -crf 28 -vf scale=1280:-2 -movflags +faststart out.mp4
   (the player is also muted by default as a safety net)
