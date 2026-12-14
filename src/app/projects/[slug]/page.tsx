@@ -3,13 +3,15 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/animations/RevealText";
 import { Footer } from "@/components/layout/Footer";
-import { projects } from "@/data/content";
+import { MediaGallery, TechChip } from "@/components/ui/Media";
+import { projectLinks, projects } from "@/data/content";
 
 const categoryColor: Record<string, string> = {
   Robotics: "var(--c-primary)",
   "AI/ML": "var(--c-secondary)",
   "Control Systems": "var(--c-accent)",
-  "Agentic AI": "#eef0f3",
+  "Agentic AI": "var(--c-primary)",
+  "Open Source": "var(--c-secondary)",
 };
 
 export function generateStaticParams() {
@@ -53,7 +55,7 @@ export default async function ProjectDetail({
               width: "50vw",
               height: "50vw",
               background:
-                "radial-gradient(circle, rgba(35,21,24,0.08) 0%, transparent 70%)",
+                "radial-gradient(circle, rgba(var(--rgb-ink),0.08) 0%, transparent 70%)",
               top: "-18%",
               right: "-12%",
               animation: "aurora 14s ease-in-out infinite",
@@ -106,23 +108,28 @@ export default async function ProjectDetail({
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mt-8">
-              {project.repo && (
+              {projectLinks(project).map((l, i) => (
                 <a
-                  href={project.repo}
+                  key={l.href}
+                  href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-full text-sm font-medium font-mono inline-flex items-center gap-2"
-                  style={{ backgroundColor: "var(--c-primary)", color: "#ffffff" }}
+                  style={
+                    i === 0
+                      ? { backgroundColor: "var(--c-primary)", color: "#ffffff" }
+                      : { border: "1px solid rgba(var(--rgb-ink),0.12)", color: "var(--c-text)" }
+                  }
                 >
-                  View on GitHub
+                  {l.label}
                   <ArrowUpRight size={15} />
                 </a>
-              )}
+              ))}
               <Link
                 href="/contact"
                 className="px-5 py-2.5 rounded-full text-sm font-medium font-mono"
                 style={{
-                  border: "1px solid rgba(35,21,24,0.12)",
+                  border: "1px solid rgba(var(--rgb-ink),0.12)",
                   color: "var(--c-text)",
                 }}
               >
@@ -132,6 +139,15 @@ export default async function ProjectDetail({
           </Reveal>
         </div>
       </section>
+
+      {/* ── Photos and videos (hidden until the files exist) ── */}
+      {project.media && project.media.length > 0 && (
+        <section className="px-6 pb-14">
+          <div className="max-w-4xl mx-auto">
+            <MediaGallery media={project.media} />
+          </div>
+        </section>
+      )}
 
       {cs && (
         <section className="px-6 pb-24">
@@ -238,16 +254,15 @@ export default async function ProjectDetail({
             <Reveal>
               <div className="flex flex-wrap gap-1.5">
                 {project.tags.map((tag) => (
-                  <span
+                  <TechChip
                     key={tag}
+                    label={tag}
                     className="text-xs px-2.5 py-1 rounded-full font-mono"
                     style={{
-                      background: "rgba(35,21,24,0.04)",
+                      background: "rgba(var(--rgb-ink),0.04)",
                       color: "var(--c-muted)",
                     }}
-                  >
-                    {tag}
-                  </span>
+                  />
                 ))}
               </div>
             </Reveal>

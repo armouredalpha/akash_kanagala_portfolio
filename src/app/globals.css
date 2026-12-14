@@ -35,7 +35,35 @@
   --rgb-primary: 225, 6, 0;
   --rgb-secondary: 35, 21, 24;
   --rgb-accent: 184, 3, 0;
+  --rgb-ink: 35, 21, 24;
+  --rgb-card: 255, 255, 255;
+  --rgb-bg: 249, 246, 244;
 }
+
+/* Dark theme: same variables, warm near-black paper with the racing red kept as the signal colour. */
+html[data-theme="dark"] {
+  --c-primary: #ff3b30;
+  --c-secondary: #f2e9e7;
+  --c-accent: #ff5a50;
+  --c-bg: #131011;
+  --c-surface: #1c1517;
+  --c-panel: #1c1517;
+  --c-text: #f2e9e7;
+  --c-muted: #a69697;
+  --c-border: rgba(242, 233, 231, 0.14);
+  --rgb-primary: 255, 59, 48;
+  --rgb-secondary: 242, 233, 231;
+  --rgb-accent: 255, 90, 80;
+  --rgb-ink: 242, 233, 231;
+  --rgb-card: 30, 23, 25;
+  --rgb-bg: 19, 16, 17;
+  color-scheme: dark;
+}
+
+/* theme toggle: moon in light mode (click for dark), sun in dark mode */
+.theme-icon-sun { display: none; }
+html[data-theme="dark"] .theme-icon-sun { display: block; }
+html[data-theme="dark"] .theme-icon-moon { display: none; }
 
 html {
   scroll-behavior: auto;
@@ -222,7 +250,7 @@ h6 {
 /* ── Surfaces ──────────────────────────────────────── */
 
 .glass {
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(var(--rgb-card), 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--c-border);
@@ -234,9 +262,9 @@ h6 {
 }
 
 .panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 247, 245, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(var(--rgb-card), 0.94) 0%, rgba(var(--rgb-card), 0.94) 100%);
   border: 1px solid var(--c-border);
-  box-shadow: 0 2px 18px rgba(35, 21, 24, 0.05);
+  box-shadow: 0 2px 18px rgba(var(--rgb-ink), 0.05);
 }
 
 /* HUD corner brackets — apply to a relatively-positioned element. */
@@ -320,7 +348,7 @@ h6 {
   background:
     radial-gradient(ellipse 60% 45% at 50% 8%, rgba(var(--rgb-primary), 0.07) 0%, transparent 65%),
     radial-gradient(ellipse 40% 32% at 78% 68%, rgba(var(--rgb-primary), 0.04) 0%, transparent 70%),
-    radial-gradient(ellipse 90% 55% at 50% 105%, rgba(255, 255, 255, 0.85) 0%, transparent 65%);
+    radial-gradient(ellipse 90% 55% at 50% 105%, rgba(var(--rgb-card), 0.85) 0%, transparent 65%);
 }
 
 /* ── Noise overlay (subtle film grain) ─────────────── */
@@ -346,7 +374,7 @@ h6 {
     to bottom,
     transparent 0px,
     transparent 2px,
-    rgba(35, 21, 24, 0.35) 3px,
+    rgba(var(--rgb-ink), 0.35) 3px,
     transparent 4px
   );
 }
@@ -442,7 +470,7 @@ h6 {
 
 .skill-track {
   height: 2px;
-  background: rgba(35, 21, 24, 0.08);
+  background: rgba(var(--rgb-ink), 0.08);
   border-radius: 1px;
   overflow: hidden;
 }
@@ -453,7 +481,7 @@ h6 {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(var(--rgb-primary), 0.5);
-  box-shadow: 0 8px 60px rgba(35, 21, 24, 0.35);
+  box-shadow: 0 8px 60px rgba(var(--rgb-ink), 0.35);
 }
 .terminal-window .term-text {
   color: #f6eeee;

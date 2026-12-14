@@ -1,6 +1,6 @@
 # Akash Kanagala — Portfolio
 
-Animated robotics portfolio with a red/white race-control theme. Next.js 16 (App Router), Tailwind 4, Framer Motion, React Three Fiber, Lenis smooth scroll.
+Robotics portfolio: dark by default (with a light-mode switch), a scroll-driven 3D hero, a photo slideshow, project case studies, and a WhatsApp contact flow. Next.js 16 (App Router), Tailwind 4, Framer Motion, React Three Fiber, Lenis smooth scroll.
 
 ## Run locally
 
@@ -18,15 +18,26 @@ npm start
 
 ## Deploying to Vercel
 
-Push this folder to a GitHub repo and import it in Vercel — no config needed (defaults work).
+Push to the GitHub repo that Vercel is connected to. Vercel builds every push; no config needed. Pushing to `main` updates the live site.
 
 ## Where the content lives
 
-- `src/data/content.ts` — identity, projects/case studies, skills, timeline, services
-- `src/data/notes.ts` — pit notes (blog posts)
-- `src/app/globals.css` — the red/white palette (`--c-primary`, `--c-bg`, …)
+- `src/data/content.ts` — identity, projects and case studies, skills, timeline, hero slideshow photos (`heroSlides`)
+- `src/app/globals.css` — the palette (`:root` is light, `html[data-theme="dark"]` is dark)
+- `public/projects/MEDIA_GUIDE.txt` — exactly which picture or video goes in which folder
+
+## Pictures, videos and links
+
+- Put files in `public/projects/<folder>/` using the names in `MEDIA_GUIDE.txt`. Missing files are hidden automatically.
+- Keep each video under about 20 MB; photos around 1600 px wide.
+- Project buttons (GitHub, demo, Hugging Face): add `repo` or `links` to the project in `src/data/content.ts`.
+- Your photo for the hero and Driver profile: `public/profile.jpg`.
+
+## Resume
+
+The default is `public/resume/Akash_Kanagala_Resume.pdf` (replace the file to update it). To use a link instead, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_RESUME_URL` to a Google Drive "view" link or a GitHub "blob" link; both are converted to direct downloads. On Vercel, set the same variable in Project Settings → Environment Variables.
 
 ## Easter eggs
 
-- Press `` ` `` for the pit-wall terminal — try `help`, `max`, `dhoni`, `ducati`, `veyron`, `uav`
+- Press `` ` `` for the terminal — try `help`
 - Konami code (↑↑↓↓←→←→BA) triggers a 360 overtake

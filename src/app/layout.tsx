@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Akash Kanagala — Robotics Engineer",
   description:
-    "Robotics Engineer — ROS2 navigation and manipulation, imitation learning (ACT, Diffusion Policy), Autoware autonomy, and LLM-driven agentic pipelines. From closed-loop motor control to autonomous robots.",
+    "Robotics Engineer — ROS 2, Nav2, MoveIt 2, imitation learning (ACT, π0), Autoware autonomy, NVIDIA Jetson deployment, and LLM-based multi-agent systems. From closed-loop motor control to autonomous robots.",
   keywords: [
     "Robotics",
     "ROS2",
@@ -54,9 +54,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${playfair.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <PatternBackground />
         <SmoothScroll>

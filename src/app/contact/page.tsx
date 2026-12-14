@@ -1,17 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Reveal } from "@/components/animations/RevealText";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/data/content";
 
-type FormState = "idle" | "sending" | "success";
-
 const channels = [
+  { label: "WHATSAPP", value: siteConfig.whatsappDisplay, href: `https://wa.me/${siteConfig.whatsapp}`, freq: "FASTEST REPLY" },
   { label: "EMAIL", value: siteConfig.email, href: `mailto:${siteConfig.email}`, freq: "PRIMARY UPLINK" },
   { label: "GITHUB", value: "github.com/armouredalpha", href: siteConfig.github, freq: "CODE TELEMETRY" },
-  { label: "LINKEDIN", value: "in/akash-kanagala", href: siteConfig.linkedin, freq: "PROFESSIONAL BAND" },
+  { label: "LINKEDIN", value: "in/akashkanagala11", href: siteConfig.linkedin, freq: "PROFESSIONAL BAND" },
+  { label: "MEDIUM", value: "medium.com/@akashkanagala", href: siteConfig.medium, freq: "LONG-FORM LOG" },
 ];
 
 /** Rotating-sweep radar with a few contact blips. Pure CSS animation. */
@@ -42,8 +41,7 @@ function Radar() {
 }
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", projectType: "", message: "" });
-  const [status, setStatus] = useState<FormState>("idle");
+  const [form, setForm] = useState({ name: "", projectType: "", message: "" });
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -51,16 +49,18 @@ export default function Contact() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Opens WhatsApp chat with the message already written; the visitor just presses send.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("sending");
-    // Placeholder: replace with your actual form handler (e.g. Resend, Formspree)
-    await new Promise((res) => setTimeout(res, 1200));
-    setStatus("success");
+    const text =
+      `Hi Akash, this is ${form.name}.\n` +
+      `Topic: ${form.projectType}\n\n` +
+      `${form.message}`;
+    window.open(`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   };
 
   const inputStyle: React.CSSProperties = {
-    background: "rgba(35,21,24,0.03)",
+    background: "rgba(var(--rgb-ink),0.03)",
     border: "1px solid var(--c-border)",
     color: "var(--c-text)",
     borderRadius: "2px",
@@ -148,95 +148,62 @@ export default function Contact() {
           <Reveal delay={0.12}>
             <div className="hud-corners panel rounded-sm p-8">
               <p className="font-mono text-[13px] tracking-[0.3em] mb-6" style={{ color: "var(--c-primary)" }}>
-                TRANSMISSION COMPOSER
+                MESSAGE ME ON WHATSAPP
               </p>
 
-              <AnimatePresence mode="wait">
-                {status === "success" ? (
-                  <motion.div
-                    key="ok"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="py-16 text-center"
-                  >
-                    <div className="font-mono text-sm tracking-[0.25em] mb-3" style={{ color: "var(--c-primary)" }}>
-                      [ TRANSMISSION RECEIVED ]
-                    </div>
-                    <p className="text-sm" style={{ color: "var(--c-muted)" }}>
-                      Signal acquired. Expect a response within 24 hours.
-                    </p>
-                  </motion.div>
-                ) : (
-                  <motion.form
-                    key="form"
-                    onSubmit={handleSubmit}
-                    className="space-y-5"
-                    exit={{ opacity: 0, y: -8 }}
-                  >
-                    <div className="grid sm:grid-cols-2 gap-5">
-                      <div>
-                        <label htmlFor="name" className="block font-mono text-[13px] tracking-[0.25em] mb-2" style={{ color: "var(--c-muted)" }}>
-                          OPERATOR NAME
-                        </label>
-                        <input id="name" name="name" required value={form.name} onChange={handleChange} style={inputStyle} placeholder="Jane Doe" />
-                      </div>
-                      <div>
-                        <label htmlFor="email" className="block font-mono text-[13px] tracking-[0.25em] mb-2" style={{ color: "var(--c-muted)" }}>
-                          RETURN FREQUENCY (EMAIL)
-                        </label>
-                        <input id="email" name="email" type="email" required value={form.email} onChange={handleChange} style={inputStyle} placeholder="jane@company.com" />
-                      </div>
-                    </div>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div>
+                  <label htmlFor="name" className="block font-mono text-[13px] tracking-[0.25em] mb-2" style={{ color: "var(--c-muted)" }}>
+                    YOUR NAME
+                  </label>
+                  <input id="name" name="name" required value={form.name} onChange={handleChange} style={inputStyle} placeholder="Jane Doe" />
+                </div>
 
-                    <div>
-                      <label htmlFor="projectType" className="block font-mono text-[13px] tracking-[0.25em] mb-2" style={{ color: "var(--c-muted)" }}>
-                        MISSION TYPE
-                      </label>
-                      <select id="projectType" name="projectType" required value={form.projectType} onChange={handleChange} style={{ ...inputStyle, appearance: "none" }}>
-                        <option value="" disabled>
-                          Select mission profile…
-                        </option>
-                        <option value="robotics">Robotics system (ROS2)</option>
-                        <option value="manipulation">Manipulation / imitation learning</option>
-                        <option value="vision">Computer vision / perception</option>
-                        <option value="agents">Agentic AI / LLM pipeline</option>
-                        <option value="embedded">Embedded / motor control</option>
-                        <option value="other">Other</option>
-                      </select>
-                    </div>
+                <div>
+                  <label htmlFor="projectType" className="block font-mono text-[13px] tracking-[0.25em] mb-2" style={{ color: "var(--c-muted)" }}>
+                    WHAT DO YOU WANT TO TALK ABOUT?
+                  </label>
+                  <select id="projectType" name="projectType" required value={form.projectType} onChange={handleChange} style={{ ...inputStyle, appearance: "none" }}>
+                    <option value="" disabled>
+                      Select a topic…
+                    </option>
+                    <option value="Robotics system (ROS 2)">Robotics system (ROS 2)</option>
+                    <option value="Manipulation / imitation learning">Manipulation / imitation learning</option>
+                    <option value="Computer vision / perception">Computer vision / perception</option>
+                    <option value="Agentic AI / LLM pipeline">Agentic AI / LLM pipeline</option>
+                    <option value="Embedded / motor control">Embedded / motor control</option>
+                    <option value="Job / collaboration">Job / collaboration</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
 
-                    <div>
-                      <label htmlFor="message" className="block font-mono text-[13px] tracking-[0.25em] mb-2" style={{ color: "var(--c-muted)" }}>
-                        MESSAGE PAYLOAD
-                      </label>
-                      <textarea
-                        id="message"
-                        name="message"
-                        required
-                        rows={6}
-                        value={form.message}
-                        onChange={handleChange}
-                        style={{ ...inputStyle, resize: "vertical" }}
-                        placeholder="Mission goals, constraints, timeline, budget range…"
-                      />
-                    </div>
+                <div>
+                  <label htmlFor="message" className="block font-mono text-[13px] tracking-[0.25em] mb-2" style={{ color: "var(--c-muted)" }}>
+                    YOUR MESSAGE
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={6}
+                    value={form.message}
+                    onChange={handleChange}
+                    style={{ ...inputStyle, resize: "vertical" }}
+                    placeholder="What are you working on? Goals, constraints, timeline…"
+                  />
+                </div>
 
-                    <button
-                      type="submit"
-                      disabled={status === "sending"}
-                      className="hud-corners w-full py-4 font-mono text-xs tracking-[0.3em] font-semibold transition-opacity duration-200 disabled:opacity-60"
-                      style={{
-                        background: "var(--c-primary)",
-                        border: "1px solid var(--c-primary)",
-                        color: "#ffffff",
-                        cursor: status === "sending" ? "wait" : "pointer",
-                      }}
-                    >
-                      {status === "sending" ? "TRANSMITTING…" : "TRANSMIT →"}
-                    </button>
-                  </motion.form>
-                )}
-              </AnimatePresence>
+                <button
+                  type="submit"
+                  className="hud-corners w-full py-4 font-mono text-xs tracking-[0.3em] font-semibold transition-opacity duration-200 hover:opacity-90"
+                  style={{ background: "var(--c-primary)", border: "1px solid var(--c-primary)", color: "#ffffff", cursor: "pointer" }}
+                >
+                  CHAT ON WHATSAPP →
+                </button>
+                <p className="font-mono text-[13px] tracking-[0.08em]" style={{ color: "var(--c-muted)" }}>
+                  Opens WhatsApp ({siteConfig.whatsappDisplay}) with your message ready to send.
+                </p>
+              </form>
             </div>
           </Reveal>
         </div>

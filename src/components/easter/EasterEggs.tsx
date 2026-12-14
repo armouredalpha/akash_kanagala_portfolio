@@ -21,7 +21,7 @@ const KONAMI = [
 type Line = { text: string; tone?: "in" | "ok" | "err" | "dim" };
 
 const BANNER: Line[] = [
-  { text: "AKASH.OS v1.0 — pit wall shell", tone: "ok" },
+  { text: "Akash Kanagala — terminal", tone: "ok" },
   { text: "type 'help' for available commands", tone: "dim" },
 ];
 
@@ -41,9 +41,9 @@ function runCommand(
         { text: "whoami        driver identity" },
         { text: "ls            list garage builds" },
         { text: "open <slug>   pull a build out of the garage" },
-        { text: "goto <page>   home | about | projects | notes | contact" },
+        { text: "goto <page>   home | about | projects | contact" },
         { text: "skills        core systems" },
-        { text: "contact       team radio channels" },
+        { text: "contact       ways to reach me" },
         { text: "clear         wipe terminal" },
         { text: "exit          close terminal (Esc)" },
       ]);
@@ -82,11 +82,8 @@ function runCommand(
         about: "/about",
         projects: "/projects",
         garage: "/projects",
-        notes: "/notes",
-        research: "/notes",
         contact: "/contact",
         radio: "/contact",
-        freelance: "/freelance",
       };
       if (!map[page]) {
         push([{ text: `unknown destination: ${page}`, tone: "err" }]);

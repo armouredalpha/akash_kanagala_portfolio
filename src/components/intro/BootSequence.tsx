@@ -168,7 +168,7 @@ export function BootSequence({ onReveal }: { onReveal: () => void }) {
 
   if (!mounted) {
     // Pre-hydration: match the page background so nothing flashes.
-    return <div className="fixed inset-0 z-[10000]" style={{ background: "#f9f6f4" }} />;
+    return <div className="fixed inset-0 z-[10000]" style={{ background: "var(--c-bg)" }} />;
   }
 
   return (

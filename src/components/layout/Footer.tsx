@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { siteConfig } from "@/data/content";
+import { resumeLinkProps, siteConfig } from "@/data/content";
 
 export function Footer() {
   return (
@@ -15,19 +14,23 @@ export function Footer() {
           {[
             { href: siteConfig.github, label: "GITHUB" },
             { href: siteConfig.linkedin, label: "LINKEDIN" },
+            { href: siteConfig.medium, label: "MEDIUM" },
+            { label: "RESUME", ...resumeLinkProps },
             { href: `mailto:${siteConfig.email}`, label: "EMAIL" },
-          ].map(({ href, label }) => (
-            <Link
-              key={label}
-              href={href}
-              className="font-mono text-[14px] tracking-[0.2em] transition-colors duration-200 hover:text-[color:var(--c-text)]"
-              style={{ color: "var(--c-muted)" }}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
+          ].map(({ label, ...anchor }) => {
+            const external = "href" in anchor && anchor.href.startsWith("http");
+            return (
+              <a
+                key={label}
+                {...anchor}
+                {...(external && !("target" in anchor) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="font-mono text-[14px] tracking-[0.2em] transition-colors duration-200 hover:text-[color:var(--c-text)]"
+                style={{ color: "var(--c-muted)" }}
+              >
+                {label}
+              </a>
+            );
+          })}
           <span className="hidden md:block font-mono text-[13px]" style={{ color: "rgba(143,125,123,0.5)" }}>
             PRESS ` FOR TERMINAL
           </span>

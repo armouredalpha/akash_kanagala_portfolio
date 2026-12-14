@@ -1,0 +1,36 @@
+PICTURES AND VIDEOS
+===================
+Put each file in its project's folder with the exact name below.
+Missing files are skipped automatically, so you can add them one at a time.
+cover.jpg in every folder = the card picture on the Projects page.
+
+agentic-assessment/   cover.svg (illustration; replace with cover.jpg + update content.ts if you want a screenshot)  demo.mp4  screenshot-1.jpg  screenshot-2.jpg
+lerobot-openarm/      cover.jpg  openarm-marker-drawer.mp4   (add more files by listing them in content.ts)
+f1tenth/              cover.jpg  demo.mp4  demo-2.mp4  car-1.jpg  car-2.jpg
+robot-deployment/     cover.jpg  demo-1.mp4  demo-2.mp4  demo-3.mp4  photo-1.jpg
+pipe-crawler/         cover.jpg  demo.mp4  robot-1.jpg  robot-2.jpg  cad.jpg
+prosthetic/           cover.jpg  prosthetic-1.jpg  prosthetic-2.jpg  prosthetic-3.jpg  demo.mp4
+so101-cartesian/      cover.jpg  drawing.mp4  drawing-1.jpg
+arm-5dof/             cover.jpg  demo.mp4  arm-1.jpg  cad.jpg
+openrmf/              cover.jpg  simulation.jpg  demo.mp4  dashboard.jpg
+dobot/                cover.svg (Python logo card)  handwriting.mp4  printing.mp4  print.jpg  handwriting.jpg
+lyrical-testing/      cover.jpg  certificate.jpg  test-party.jpg  testing.jpg
+
+Tips
+- Videos: use .mp4 (H.264). Keep each under ~20 MB so the site stays fast
+  (a 1080p clip compresses well with:  ffmpeg -i in.mov -vcodec libx264 -crf 28 -an out.mp4).
+- Photos: .jpg, about 1600 px wide is plenty.
+- Want a different name or an extra file? Edit the "media" list of that project in src/data/content.ts.
+- Your resume lives at public/resume/Akash_Kanagala_Resume.pdf (replace the file to update it).
+
+PROFILE PHOTO
+  public/profile.jpg  -> your round portrait on the home page hero and the About page.
+
+PROJECT LINKS (GitHub, demo video, paper...)
+  Open src/data/content.ts, find the project, add either:
+    repo: "https://github.com/you/repo",
+  or any number of buttons:
+    links: [{ label: "Demo video", href: "https://..." }],
+
+RESUME LINK
+  Copy .env.example to .env.local and set NEXT_PUBLIC_RESUME_URL to a Google Drive or GitHub link.

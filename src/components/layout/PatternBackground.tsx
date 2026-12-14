@@ -22,7 +22,7 @@ export function PatternBackground() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[-1] overflow-hidden bg-[#f9f6f4]"
+      className="pointer-events-none fixed inset-0 z-[-1] overflow-hidden bg-[var(--c-bg)]"
       style={{
         "--x": "50vw",
         "--y": "50vh",
@@ -51,7 +51,7 @@ export function PatternBackground() {
       <div
         className="absolute inset-0 opacity-[0.5]"
         style={{
-          backgroundImage: "radial-gradient(rgba(35, 21, 24, 0.07) 1px, transparent 0)",
+          backgroundImage: "radial-gradient(rgba(var(--rgb-ink),0.07) 1px, transparent 0)",
           backgroundSize: "32px 32px",
         }}
       />

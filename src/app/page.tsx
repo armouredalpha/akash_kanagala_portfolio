@@ -8,20 +8,13 @@ import { ArrowDown } from "lucide-react";
 import { Reveal } from "@/components/animations/RevealText";
 import { Footer } from "@/components/layout/Footer";
 import { BootSequence } from "@/components/intro/BootSequence";
-import { SpiralProjects, ProjectListMobile } from "@/components/home/SpiralProjects";
+import { ProjectGrid } from "@/components/home/ProjectGrid";
 import { SkillsEcosystem } from "@/components/home/SkillsEcosystem";
 import { ExperienceLogs } from "@/components/home/ExperienceLogs";
+import { HeroSlideshow, HighlightsStrip, ResumeButton, ToolsStrip } from "@/components/home/Showcase";
 import { services } from "@/data/content";
 
 const ControlRoom = dynamic(() => import("@/components/three/ControlRoom"), {
-  ssr: false,
-});
-
-const ScoutFlyby = dynamic(() => import("@/components/three/ScoutFlyby"), {
-  ssr: false,
-});
-
-const PanigaleFlyby = dynamic(() => import("@/components/three/PanigaleFlyby"), {
   ssr: false,
 });
 
@@ -57,12 +50,8 @@ export default function Home() {
     <main>
       <BootSequence onReveal={() => setBooted(true)} />
 
-      {/* the scout quad patrols the page; the Panigale sprints the lower band */}
-      {booted && <ScoutFlyby />}
-      {booted && <PanigaleFlyby />}
-
       {/* ── Hero — race control ─────────────────────── */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section id="top" ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="volumetric-glow" />
         <div className="grid-pattern absolute inset-0" />
 
@@ -84,18 +73,23 @@ export default function Home() {
               SYS.ONLINE
               <span style={{ color: "var(--c-primary)" }}> ●</span>
             </div>
-            <div className="absolute top-0 right-0 text-right">AUTONOMY STACK v2.0</div>
+            <div className="absolute top-0 right-0 hidden text-right sm:block">AUTONOMY STACK v2.0</div>
             <div className="absolute bottom-0 left-0 hidden sm:block">LAT 17.38 / LON 78.48 · HYD</div>
             <div className="absolute bottom-0 right-0 text-right hidden sm:block">GRID P1 · DRS ENABLED · LINK STABLE</div>
           </motion.div>
         )}
 
         <motion.div
-          className="relative z-10 max-w-5xl mx-auto px-6 pt-24 pb-16 text-center"
+          className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-28 pb-16 text-center md:text-left"
           style={{ scale: copyScale, opacity: copyOpacity, filter: copyBlur }}
         >
           {booted && (
-            <>
+            <div className="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-14">
+              <motion.div {...rise(0.4)} className="md:order-2">
+                <HeroSlideshow />
+              </motion.div>
+
+              <div className="md:order-1">
               <motion.p
                 {...rise(0.55)}
                 className="font-mono text-[14px] tracking-[0.4em] mb-8"
@@ -106,7 +100,7 @@ export default function Home() {
 
               <motion.h1
                 {...rise(0.75)}
-                className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-none mb-8"
+                className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-none mb-8"
               >
                 <span style={{ color: "var(--c-text)" }}>Akash Kanagala</span>
               </motion.h1>
@@ -122,18 +116,18 @@ export default function Home() {
 
               <motion.div
                 {...rise(1.15)}
-                className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[14px] tracking-[0.25em] mb-14"
+                className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-2 font-mono text-[13px] tracking-[0.16em] mb-12"
                 style={{ color: "var(--c-muted)" }}
               >
                 {ROLES.map((role, i) => (
-                  <span key={role} className="flex items-center gap-5">
+                  <span key={role} className="flex items-center gap-3">
                     {i > 0 && <span style={{ color: "rgba(225,6,0,0.6)" }}>/</span>}
                     {role}
                   </span>
                 ))}
               </motion.div>
 
-              <motion.div {...rise(1.35)} className="flex flex-wrap items-center justify-center gap-4">
+              <motion.div {...rise(1.35)} className="flex flex-wrap items-center justify-center md:justify-start gap-4">
                 <a
                   href="#projects"
                   className="hud-corners px-8 py-3.5 font-mono text-xs tracking-[0.25em] font-semibold transition-colors duration-300"
@@ -143,17 +137,19 @@ export default function Home() {
                     color: "#ffffff",
                   }}
                 >
-                  ENTER THE GARAGE
+                  VIEW DEPLOYED PROJECTS
                 </a>
                 <Link
                   href="/contact"
                   className="px-8 py-3.5 font-mono text-xs tracking-[0.25em] transition-colors duration-300"
                   style={{ border: "1px solid var(--c-border)", color: "var(--c-muted)" }}
                 >
-                  OPEN TEAM RADIO
+                  REACH OUT
                 </Link>
+                <ResumeButton />
               </motion.div>
-            </>
+              </div>
+            </div>
           )}
         </motion.div>
 
@@ -173,13 +169,17 @@ export default function Home() {
         )}
       </section>
 
-      {/* ── Spiral project constellation ───────────────── */}
+      {/* ── Resume highlights ──────────────────────────── */}
+      <HighlightsStrip />
+
+      {/* ── Project grid ───────────────────────────────── */}
       {/* anchor lives on the wrapper so #projects works on every breakpoint */}
       <div id="projects">
-        <SpiralProjects />
-        <ProjectListMobile />
+        <ProjectGrid />
       </div>
 
+      {/* everything from here to the CTA counts as "DRIVER" in the top bar */}
+      <div id="driver">
       {/* ── Capabilities ───────────────────────────────── */}
       <section className="py-28 px-6" style={{ borderTop: "1px solid var(--c-border)" }}>
         <div className="max-w-6xl mx-auto">
@@ -221,6 +221,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Tool logos ─────────────────────────────────── */}
+      <ToolsStrip />
+
       {/* ── Skills ecosystem ───────────────────────────── */}
       <section className="py-28 px-6" style={{ borderTop: "1px solid var(--c-border)" }}>
         <div className="max-w-6xl mx-auto">
@@ -250,8 +253,10 @@ export default function Home() {
         </div>
       </section>
 
+      </div>
+
       {/* ── CTA ───────────────────────────────────────── */}
-      <section className="py-32 px-6" style={{ borderTop: "1px solid var(--c-border)" }}>
+      <section id="contact-cta" className="py-32 px-6" style={{ borderTop: "1px solid var(--c-border)" }}>
         <div className="max-w-2xl mx-auto text-center">
           <Reveal>
             <p className="section-label" style={{ color: "var(--c-accent)" }}>

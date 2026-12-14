@@ -14,7 +14,7 @@ export function ExperienceLogs() {
       <div
         aria-hidden
         className="absolute left-[7px] top-2 bottom-2 w-px"
-        style={{ background: "linear-gradient(to bottom, rgba(35,21,24,0.5), rgba(35,21,24,0.06))" }}
+        style={{ background: "linear-gradient(to bottom, rgba(var(--rgb-ink),0.5), rgba(var(--rgb-ink),0.06))" }}
       />
 
       <div className="space-y-3">
@@ -33,7 +33,7 @@ export function ExperienceLogs() {
               {/* node on the bus */}
               <span
                 className="absolute left-0 top-4 w-[15px] h-[15px] rounded-full flex items-center justify-center"
-                style={{ background: "var(--c-bg)", border: `1px solid ${live ? "var(--c-accent)" : "rgba(35,21,24,0.5)"}` }}
+                style={{ background: "var(--c-bg)", border: `1px solid ${live ? "var(--c-accent)" : "rgba(var(--rgb-ink),0.5)"}` }}
               >
                 <span
                   className="w-[5px] h-[5px] rounded-full"
@@ -49,8 +49,8 @@ export function ExperienceLogs() {
                 onClick={() => setOpenIdx(open ? null : i)}
                 className="w-full text-left rounded-sm transition-colors duration-300"
                 style={{
-                  background: open ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.5)",
-                  border: `1px solid ${open ? "rgba(35,21,24,0.28)" : "var(--c-border)"}`,
+                  background: open ? "rgba(var(--rgb-card),0.85)" : "rgba(var(--rgb-card),0.5)",
+                  border: `1px solid ${open ? "rgba(var(--rgb-ink),0.28)" : "var(--c-border)"}`,
                 }}
               >
                 <div className="px-5 py-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -67,7 +67,7 @@ export function ExperienceLogs() {
                     className="ml-auto font-mono text-[13px] tracking-[0.25em] px-2 py-0.5 rounded-sm"
                     style={{
                       color: live ? "var(--c-accent)" : "var(--c-muted)",
-                      border: `1px solid ${live ? "rgba(35,21,24,0.35)" : "var(--c-border)"}`,
+                      border: `1px solid ${live ? "rgba(var(--rgb-ink),0.35)" : "var(--c-border)"}`,
                     }}
                   >
                     {entry.status}
@@ -92,7 +92,7 @@ export function ExperienceLogs() {
                             <span
                               key={s}
                               className="font-mono text-[13px] px-2 py-0.5 rounded-sm"
-                              style={{ background: "rgba(35,21,24,0.07)", color: "var(--c-secondary)" }}
+                              style={{ background: "rgba(var(--rgb-ink),0.07)", color: "var(--c-secondary)" }}
                             >
                               {s}
                             </span>

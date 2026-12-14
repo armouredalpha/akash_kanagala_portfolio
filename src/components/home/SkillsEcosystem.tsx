@@ -31,11 +31,9 @@ function Module({ mod, index }: { mod: SkillModule; index: number }) {
       onClick={() => setOpen((v) => !v)}
       className="hud-corners relative text-left rounded-sm cursor-pointer outline-none"
       style={{
-        background: open ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.6)",
+        background: open ? "rgba(var(--rgb-card),0.92)" : "rgba(var(--rgb-card),0.6)",
         border: `1px solid ${open ? `color-mix(in srgb, ${color} 45%, transparent)` : "var(--c-border)"}`,
         transition: "border-color 0.25s ease, background 0.25s ease",
-        // stagger the idle float so the field never moves in unison
-        animation: `float-y ${5 + (index % 4)}s ease-in-out ${index * 0.35}s infinite`,
       }}
     >
       <div className="px-4 pt-3 pb-3 min-w-[150px]">
@@ -46,7 +44,11 @@ function Module({ mod, index }: { mod: SkillModule; index: number }) {
           <span className="w-1 h-1 rounded-full" style={{ background: color }} />
           {mod.code} · {mod.domain.toUpperCase()}
         </div>
-        <div className="font-semibold text-sm" style={{ color: "var(--c-text)" }}>
+        <div className="font-semibold text-sm flex items-center gap-2" style={{ color: "var(--c-text)" }}>
+          {mod.icon && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`/logos/${mod.icon}`} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+          )}
           {mod.name}
         </div>
 
@@ -77,7 +79,7 @@ function Module({ mod, index }: { mod: SkillModule; index: number }) {
                       key={r}
                       className="px-1.5 py-0.5 rounded-sm text-[13px]"
                       style={{
-                        background: "rgba(35,21,24,0.04)",
+                        background: "rgba(var(--rgb-ink),0.04)",
                         color,
                       }}
                     >

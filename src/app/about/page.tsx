@@ -6,7 +6,9 @@ import { Reveal } from "@/components/animations/RevealText";
 import { Footer } from "@/components/layout/Footer";
 import { ExperienceLogs } from "@/components/home/ExperienceLogs";
 import { SkillsEcosystem } from "@/components/home/SkillsEcosystem";
-import { projects, skills, siteConfig } from "@/data/content";
+import { ProfileSquare, ResumeButton } from "@/components/home/Showcase";
+import { MediaGallery } from "@/components/ui/Media";
+import { moments, projects, skills, siteConfig } from "@/data/content";
 
 const stats = [
   { label: "SYSTEMS DEPLOYED", value: String(projects.length).padStart(2, "0") },
@@ -50,28 +52,31 @@ export default function AboutPage() {
             <Reveal delay={0.08}>
               <div className="hud-corners panel rounded-sm p-8 h-full">
                 <p className="text-lg leading-relaxed mb-6" style={{ color: "var(--c-text)" }}>
-                  I&apos;m {siteConfig.name} — a robotics engineer with ~2 years across
-                  perception, control, and learning: ROS2 navigation and manipulation,
-                  imitation learning, and LLM-driven agentic pipelines. Hands-on from
-                  closed-loop motor control to autonomous robots.
+                  I&apos;m {siteConfig.name} — a robotics engineer with 2.5 years across
+                  autonomous systems, robot learning, manipulation, and AI development:
+                  ROS 2, Nav2, MoveIt 2, imitation learning, computer vision, and
+                  LLM-based multi-agent systems, deployed on NVIDIA Jetson and real hardware.
                 </p>
-                <p className="leading-relaxed" style={{ color: "var(--c-muted)" }}>
+                <p className="leading-relaxed mb-6" style={{ color: "var(--c-muted)" }}>
                   My work spans the full stack — Autoware on an F1TENTH racer,
-                  heterogeneous multi-robot fleets, a patented pipe-crawling
-                  inspection robot with FOC over CANopen, and imitation-learning
-                  policies (ACT, Diffusion Policy) trained from teleoperation.
-                  I care about systems that survive contact with the real world:
-                  code-verified, observable, and reproducible from a clean checkout.
+                  teleoperation and ACT / π0 policies on SO-101 and OpenArm 2.0,
+                  a pipe-crawling inspection robot with a published patent application,
+                  ML-driven prosthetic control, and a LangGraph system that generates and
+                  verifies ROS 2 workspaces. I care about systems that survive contact
+                  with the real world: code-verified, observable, and reproducible from
+                  a clean checkout.
                 </p>
+                <ResumeButton />
               </div>
             </Reveal>
 
             <Reveal delay={0.16}>
               <div className="hud-corners panel rounded-sm p-8 h-full font-mono text-[16px] space-y-4">
+                <ProfileSquare />
                 {[
                   { k: "CALLSIGN", v: siteConfig.initials },
                   { k: "ROLE", v: "ROBOTICS ENGINEER" },
-                  { k: "SPECIALIZATION", v: "ROS2 · IMITATION LEARNING · AGENTIC AI" },
+                  { k: "SPECIALIZATION", v: "ROS 2 · ROBOT LEARNING · AGENTIC AI" },
                   { k: "BASE", v: "HYDERABAD, IN" },
                   { k: "UPLINK", v: siteConfig.email, href: `mailto:${siteConfig.email}` },
                 ].map(({ k, v, href }) => (
@@ -166,6 +171,19 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ── Moments (photos; hidden until the files exist) ─ */}
+      <section className="px-6 py-20" style={{ borderTop: "1px solid var(--c-border)" }}>
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="mb-12">
+            <p className="section-label">{"// MOMENTS"}</p>
+            <h2 className="text-3xl md:text-4xl font-semibold" style={{ color: "var(--c-text)" }}>
+              On the Ground
+            </h2>
+          </Reveal>
+          <MediaGallery media={moments} />
+        </div>
+      </section>
+
       {/* ── Systems ────────────────────────────────────── */}
       <section className="px-6 py-20" style={{ borderTop: "1px solid var(--c-border)" }}>
         <div className="max-w-6xl mx-auto">
@@ -191,7 +209,7 @@ export default function AboutPage() {
               color: "#ffffff",
             }}
           >
-            OPEN TEAM RADIO
+            REACH OUT
           </Link>
         </Reveal>
       </section>

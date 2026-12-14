@@ -4,9 +4,13 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Grid } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { currentTheme, useTheme } from "@/lib/theme";
 
 const RED = new THREE.Color("#e10600");
 const INK = new THREE.Color("#231518");
+const INK_DARK = new THREE.Color("#e8dcda");
+/** Colours that must flip with the theme. Canvas is re-mounted on toggle, so reading at render time is enough. */
+const dark = () => currentTheme() === "dark";
 
 function useWindowPointer() {
   const pointer = useRef({ x: 0, y: 0 });
@@ -49,7 +53,7 @@ function DigitalEarth() {
         </mesh>
         <mesh>
           <sphereGeometry args={[1.5, 24, 24]} />
-          <meshBasicMaterial color="#ffffff" transparent opacity={0.88} />
+          <meshBasicMaterial color={dark() ? "#1c1517" : "#ffffff"} transparent opacity={0.88} />
         </mesh>
       </group>
       <OrbitRing radius={2.2} tilt={1.35} speed={0.3} color="#e10600" />
@@ -144,7 +148,7 @@ function NeuralGraph() {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[linePositions, 3]} />
         </bufferGeometry>
-        <lineBasicMaterial ref={lineMat} color={INK} transparent opacity={0.18} />
+        <lineBasicMaterial ref={lineMat} color={dark() ? INK_DARK : INK} transparent opacity={0.18} />
       </lineSegments>
       {nodes.map((p, i) => (
         <mesh key={i} position={p}>
@@ -202,7 +206,7 @@ function Dust() {
 function AxisTriad() {
   const axes: { dir: [number, number, number]; color: string }[] = [
     { dir: [0.5, 0, 0], color: "#e10600" },
-    { dir: [0, 0.5, 0], color: "#231518" },
+    { dir: [0, 0.5, 0], color: dark() ? "#e8dcda" : "#231518" },
     { dir: [0, 0, 0.5], color: "#8f7d7b" },
   ];
   return (
@@ -229,7 +233,7 @@ function Scene() {
   const pointer = useWindowPointer();
   return (
     <>
-      <fog attach="fog" args={["#f9f6f4", 9, 22]} />
+      <fog attach="fog" args={[dark() ? "#131011" : "#f9f6f4", 9, 22]} />
       <ambientLight intensity={0.8} />
       <directionalLight position={[4, 8, 5]} intensity={1.4} color="#fff6f4" />
       <pointLight position={[-5, 3, 2]} intensity={6} color="#ff3b2a" />
@@ -246,10 +250,10 @@ function Scene() {
         args={[40, 40]}
         cellSize={0.7}
         cellThickness={0.4}
-        cellColor="#eedcd8"
+        cellColor={dark() ? "#2b1f21" : "#eedcd8"}
         sectionSize={3.5}
         sectionThickness={0.8}
-        sectionColor="#dfb1a9"
+        sectionColor={dark() ? "#5a2e2c" : "#dfb1a9"}
         fadeDistance={22}
         fadeStrength={2}
         infiniteGrid
@@ -262,9 +266,11 @@ function Scene() {
  *  dollies into after boot. The scout quad itself lives in ScoutFlyby,
  *  which patrols the whole page. Non-interactive layer behind the hero copy. */
 export default function ControlRoom() {
+  const theme = useTheme();
   return (
     <div aria-hidden className="absolute inset-0 pointer-events-none" style={{ zIndex: 1 }}>
       <Canvas
+        key={theme}
         camera={{ position: [0, 1.6, 13.5], fov: 42 }}
         dpr={[1, 1.75]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}

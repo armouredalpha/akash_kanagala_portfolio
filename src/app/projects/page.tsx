@@ -5,11 +5,11 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/animations/RevealText";
-import { TiltCard } from "@/components/animations/TiltCard";
 import { Footer } from "@/components/layout/Footer";
-import { projects } from "@/data/content";
+import { CoverImage, TechChip } from "@/components/ui/Media";
+import { projectLinks, projects } from "@/data/content";
 
-type Filter = "All" | "Robotics" | "AI/ML" | "Control Systems" | "Agentic AI";
+type Filter = "All" | "Robotics" | "AI/ML" | "Control Systems" | "Agentic AI" | "Open Source";
 
 const filters: Filter[] = [
   "All",
@@ -17,14 +17,16 @@ const filters: Filter[] = [
   "AI/ML",
   "Control Systems",
   "Agentic AI",
+  "Open Source",
 ];
 
 // raw hexes (not CSS vars) so alpha suffixes like `${color}28` stay valid
 const categoryColor: Record<string, string> = {
-  Robotics: "#ffffff",
-  "AI/ML": "#c9cfd8",
-  "Control Systems": "#9aa7b5",
-  "Agentic AI": "#eef0f3",
+  Robotics: "#e10600",
+  "AI/ML": "#c4352c",
+  "Control Systems": "#8f7d7b",
+  "Agentic AI": "#d03a30",
+  "Open Source": "#9a807c",
 };
 
 export default function Projects() {
@@ -46,7 +48,7 @@ export default function Projects() {
               width: "55vw",
               height: "55vw",
               background:
-                "radial-gradient(circle, rgba(35,21,24,0.09) 0%, transparent 70%)",
+                "radial-gradient(circle, rgba(var(--rgb-ink),0.09) 0%, transparent 70%)",
               top: "-20%",
               left: "-15%",
               animation: "aurora 14s ease-in-out infinite",
@@ -91,7 +93,7 @@ export default function Projects() {
                         color: "#ffffff",
                       }
                     : {
-                        border: "1px solid rgba(35,21,24,0.08)",
+                        border: "1px solid rgba(var(--rgb-ink),0.08)",
                         color: "var(--c-muted)",
                         background: "transparent",
                       }
@@ -121,20 +123,20 @@ export default function Projects() {
                   key={project.slug}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.07 }}
+                  transition={{ delay: Math.min(i, 5) * 0.05, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <TiltCard className="glass rounded-2xl p-6 h-full flex flex-col group">
+                  <div className="glass rounded-2xl p-6 h-full flex flex-col group transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(var(--rgb-ink),0.12)]">
                     <Link
                       href={`/projects/${project.slug}`}
                       className="flex flex-col flex-1"
                     >
-                      {/* blueprint thumbnail — procedural, until real captures exist */}
+                      {/* blueprint thumbnail; the real cover photo covers it once the file exists */}
                       <div
                         className="relative w-full h-40 rounded-xl mb-5 overflow-hidden flex items-center justify-center"
                         style={{
                           background:
-                            "linear-gradient(rgba(35,21,24,0.05) 1px, transparent 1px) 0 0 / 100% 20px, linear-gradient(90deg, rgba(35,21,24,0.05) 1px, transparent 1px) 0 0 / 20px 100%, radial-gradient(ellipse at 50% 120%, rgba(35,21,24,0.1), transparent 70%), rgba(35,21,24,0.02)",
-                          border: "1px solid rgba(35,21,24,0.04)",
+                            "linear-gradient(rgba(var(--rgb-ink),0.05) 1px, transparent 1px) 0 0 / 100% 20px, linear-gradient(90deg, rgba(var(--rgb-ink),0.05) 1px, transparent 1px) 0 0 / 20px 100%, radial-gradient(ellipse at 50% 120%, rgba(var(--rgb-ink),0.1), transparent 70%), rgba(var(--rgb-ink),0.02)",
+                          border: "1px solid rgba(var(--rgb-ink),0.04)",
                         }}
                       >
                         <span
@@ -155,6 +157,7 @@ export default function Projects() {
                         >
                           ●
                         </span>
+                        <CoverImage src={project.cover} alt={project.title} />
                       </div>
 
                       <div className="flex items-center gap-2 mb-3">
@@ -191,16 +194,15 @@ export default function Projects() {
 
                       <div className="flex flex-wrap gap-1.5">
                         {project.tags.map((tag) => (
-                          <span
+                          <TechChip
                             key={tag}
+                            label={tag}
                             className="text-xs px-2 py-0.5 rounded-full"
                             style={{
-                              background: "rgba(35,21,24,0.04)",
+                              background: "rgba(var(--rgb-ink),0.04)",
                               color: "var(--c-muted)",
                             }}
-                          >
-                            {tag}
-                          </span>
+                          />
                         ))}
                       </div>
                     </Link>
@@ -214,20 +216,23 @@ export default function Projects() {
                         Case study
                         <ArrowRight size={13} />
                       </Link>
-                      {project.repo && (
-                        <a
-                          href={project.repo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
-                          style={{ color: "var(--c-muted)" }}
-                        >
-                          GitHub
-                          <ArrowUpRight size={13} />
-                        </a>
-                      )}
+                      <div className="flex items-center gap-4">
+                        {projectLinks(project).map((l) => (
+                          <a
+                            key={l.href}
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
+                            style={{ color: "var(--c-muted)" }}
+                          >
+                            {l.label}
+                            <ArrowUpRight size={13} />
+                          </a>
+                        ))}
+                      </div>
                     </div>
-                  </TiltCard>
+                  </div>
                 </motion.div>
               ))}
             </motion.div>
